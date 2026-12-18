@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive guitar fretboard: explore scales, modes, chords and diatonic harmony in any tuning.">
+  <title>Fretboard Explorer</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header>
+    <h1>Fretboard Explorer</h1>
+    <a class="kofi" href="https://ko-fi.com/robertjooste" target="_blank" rel="noopener">Support on Ko-fi</a>
+  </header>
+
+  <details class="howto">
+    <summary>How to use</summary>
+    <ol>
+      <li>Pick a <strong>root</strong> and a <strong>scale</strong>. Every note of that scale lights up on the neck; gold is the root.</li>
+      <li>Click any note to hear it, or press <strong>Play</strong> to hear the scale. Use <strong>From/To fret</strong> to focus on one position.</li>
+      <li>Under <strong>Chords in this key</strong>, click a chord to hear it and see its notes (purple) inside the scale.</li>
+      <li>Switch <strong>Mode</strong> to Chord for a single chord. Below the neck you get playable shapes with diagrams; click one to hear it.</li>
+      <li>Set <strong>Labels</strong> to Intervals to see how each note relates to the root (b3, 5, b7 ...).</li>
+      <li><strong>Copy link</strong> shares your exact view. Your last view is remembered.</li>
+    </ol>
+  </details>
+
+  <section class="controls" aria-label="Controls">
+    <label>Mode
+      <select id="mode"><option value="scale">Scale</option><option value="chord">Chord</option></select>
+    </label>
+    <label>Root <select id="root"></select></label>
+    <label><span id="type-label">Scale</span> <select id="type"></select></label>
+    <label>Tuning <select id="tuning"></select></label>
+    <label>Frets
+      <select id="frets"><option>12</option><option>15</option><option>22</option></select>
+    </label>
+    <label>From fret <select id="from"></select></label>
+    <label>To fret <select id="to"></select></label>
+    <label>Labels
+      <select id="labels">
+        <option value="note">Note names</option>
+        <option value="interval">Intervals</option>
+        <option value="none">None</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="flats"> Flats</label>
+    <label class="check"><input type="checkbox" id="lefty"> Left-handed</label>
+  </section>
+
+  <section class="player" aria-label="Playback">
+    <button id="play" type="button">▶ Play</button>
+    <label>Speed
+      <select id="speed"><option value="slow">Slow</option><option value="medium">Medium</option><option value="fast">Fast</option></select>
+    </label>
+    <button id="share" type="button" class="secondary">Copy link</button>
+  </section>
+
+  <p id="summary" aria-live="polite"></p>
+
+  <section id="diatonic" class="diatonic" hidden aria-label="Chords in this key">
+    <div class="diatonic-head">
+      <span>Chords in this key. Click one to see its notes on the neck.</span>
+      <select id="diatonic-kind" aria-label="Chord type">
+        <option value="triads">Triads</option>
+        <option value="sevenths">Seventh chords</option>
+      </select>
+    </div>
+    <div id="diatonic-buttons" class="chord-row"></div>
+  </section>
+
+  <div id="board-wrap"><svg id="board" role="group" aria-label="Guitar fretboard"></svg></div>
+  <section id="voicings" class="voicings" hidden aria-label="Chord shapes">
+    <h2 id="voicings-title"></h2>
+    <p class="voicings-note">Root-position shapes, lowest note is the root. <span class="x">×</span> muted, <span class="x">○</span> open string. Gold dots are roots. Click a shape to hear it.</p>
+    <div id="voicing-row" class="voicing-row"></div>
+  </section>
+
+  <p class="hint">Click a note to hear it. <span class="dot root"></span> root
+    <span class="dot scale"></span> scale or chord tone
+    <span class="dot chord"></span> highlighted chord</p>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
